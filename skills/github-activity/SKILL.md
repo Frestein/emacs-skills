@@ -19,13 +19,18 @@ Produce a **succinct** report on a GitHub project's activity — throughput, bac
      ```
    - If neither works, ask the user which repo.
 2. **Resolve the window.** Default is the last **6 months**. Honor any user phrasing ("last 3 months", "this year") via `--months N`.
-3. **Run the analyzer** (it shells out to `gh`, computes metrics, writes charts, prints a JSON summary):
+3. **Query the Emacs foreground color** once (reuse if already known this session):
+   ```sh
+   emacsclient --eval '(face-foreground (quote default))'
+   ```
+   Returns a hex like `"#eeffff"`. Pass it as `--fg`.
+4. **Run the analyzer** (it shells out to `gh`, computes metrics, writes charts, prints a JSON summary):
    ```sh
    uv run --with matplotlib "$CLAUDE_PLUGIN_ROOT/skills/github-activity/analyze.py" \
-     --repo owner/name --months 6 --outdir /tmp
+     --repo owner/name --months 6 --fg "#eeffff" --outdir /tmp
    ```
    If `$CLAUDE_PLUGIN_ROOT` is unset, use the skill's own directory path.
-4. **Read the JSON** printed on stdout and **write the report** (structure below), embedding each returned chart path as a markdown image on its own line:
+5. **Read the JSON** printed on stdout and **write the report** (structure below), embedding each returned chart path as a markdown image on its own line:
    ```
    ![throughput](/tmp/agent-ghactivity-throughput-XXXX.png)
    ```
@@ -63,7 +68,7 @@ Prefer concrete numbers over adjectives. Do not dump the raw JSON. Do not restat
 
 ## Rules
 
-- Charts keep a transparent background, but use dark ink (`#1a1a2e` by default) for text/spines/ticks, a white legend box, hidden top/right spines and a subtle grid. The palette is chosen to read well both on a checkerboard and when composited onto white. `analyze.py` already does this; `--fg` only overrides the ink color.
+- Charts follow the `matplotlib` skill conventions: transparent background, Emacs FG color for text/spines/ticks, dark opaque legend box (`facecolor='#1a1a2e'`, `labelcolor=FG`), hidden top/right spines, subtle grid. `analyze.py` already does this — pass the real `--fg`.
 - Timestamped filenames (the script handles this). Never overwrite a fixed name.
 - The final (current) week is partial; the script hatches it and flags `partial: true` — never compare it head-to-head with full weeks. Say "in-progress" when referencing it.
 - If the repo has very little activity in the window (few PRs/issues), say so plainly and skip charts that would be noise.

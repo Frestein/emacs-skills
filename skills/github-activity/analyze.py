@@ -2,23 +2,14 @@
 """Analyze a GitHub project's recent PR/issue activity and emit charts + a JSON summary.
 
 Shells out to `gh` to fetch PRs and issues, computes throughput / backlog / responsiveness
-metrics over a trailing window, writes matplotlib charts with a transparent background
-and a high-contrast palette that also reads well when composited onto white, and
+metrics over a trailing window, writes matplotlib charts (transparent, Emacs-themed), and
 prints a compact JSON summary on stdout for the calling agent to turn into a report.
 
 Usage:
-  uv run --with matplotlib analyze.py --repo owner/name [--months 6] [--fg "#1a1a2e"] [--outdir /tmp]
+  uv run --with matplotlib analyze.py --repo owner/name [--months 6] [--fg "#eeffff"] [--outdir /tmp]
 """
 import argparse, json, subprocess, sys, time
 import datetime as dt
-
-# High-contrast palette for an opaque white background.
-C_OPENED = "#c05600"   # opened per week (dark orange)
-C_CLOSED = "#1b7f4b"   # closed per week (dark green)
-C_GREW = "#b2182b"     # positive net (dark red)
-C_SHRANK = "#2166ac"   # negative net (dark blue)
-C_ISSUES = "#c05600"   # open issues backlog
-C_PRS = "#2166ac"      # open PRs backlog
 
 
 def gh_json(repo, kind):
@@ -151,8 +142,7 @@ def plot_throughput(weeks, partial, iss, prs, fg, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
-    OPEN, CLOSE = C_OPENED, C_CLOSED
-    POS, NEG = C_GREW, C_SHRANK
+    OPEN, CLOSE, POS, NEG = "#ff9e64", "#9ece6a", "#f7768e", "#7dcfff"
     fig, axes = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
     fig.patch.set_alpha(0)
     for ax, (o, c, name) in zip(axes, [(iss[0], iss[1], "Issues"), (prs[0], prs[1], "PRs")]):
@@ -165,8 +155,8 @@ def plot_throughput(weeks, partial, iss, prs, fg, path):
         ax.plot(weeks, c, color=CLOSE, marker="o", ms=4, lw=2, label="closed/wk")
         ax.axhline(0, color=fg, lw=0.8, alpha=0.5)
         ax.set_ylabel(name + " / week")
-        ax.legend(facecolor="white", edgecolor=fg, labelcolor=fg, loc="upper left", fontsize=9, ncol=2)
-    axes[0].set_title("Weekly throughput — opened vs closed, with net (bars: red=grew, blue=shrank; hatched=in-progress week)")
+        ax.legend(facecolor="#1a1a2e", edgecolor=fg, labelcolor=fg, loc="upper left", fontsize=9, ncol=2)
+    axes[0].set_title("Weekly throughput — opened vs closed, with net (bars: pink=grew, blue=shrank; hatched=in-progress week)")
     axes[1].xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
     axes[1].xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
     fig.autofmt_xdate(rotation=40)
@@ -180,7 +170,7 @@ def plot_backlog(samples, fg, path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     import matplotlib.dates as mdates
-    BLUE, ORANGE = C_PRS, C_ISSUES
+    BLUE, ORANGE = "#7aa2f7", "#ff9e64"
     dates = [s[0] for s in samples]
     op_iss = [s[1] for s in samples]
     op_prs = [s[2] for s in samples]
@@ -193,7 +183,7 @@ def plot_backlog(samples, fg, path):
     ax.plot(dates, op_prs, color=BLUE, marker="o", ms=4, lw=2, label="Open PRs")
     ax.set_ylabel("open count")
     ax.set_title("Backlog level — open PRs & Issues over time")
-    ax.legend(facecolor="white", edgecolor=fg, labelcolor=fg, loc="upper left")
+    ax.legend(facecolor="#1a1a2e", edgecolor=fg, labelcolor=fg, loc="upper left")
     ax.xaxis.set_major_formatter(mdates.DateFormatter("%b %d"))
     ax.xaxis.set_major_locator(mdates.WeekdayLocator(interval=2))
     fig.autofmt_xdate(rotation=40)
@@ -206,7 +196,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", required=True, help="owner/name")
     ap.add_argument("--months", type=int, default=6)
-    ap.add_argument("--fg", default="#1a1a2e")
+    ap.add_argument("--fg", default="#eeffff")
     ap.add_argument("--outdir", default="/tmp")
     a = ap.parse_args()
 
