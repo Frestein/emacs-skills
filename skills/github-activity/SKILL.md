@@ -26,10 +26,10 @@ Produce a **succinct** report on a GitHub project's activity — throughput, bac
    Returns a hex like `"#eeffff"`. Pass it as `--fg`.
 4. **Run the analyzer** (it shells out to `gh`, computes metrics, writes charts, prints a JSON summary):
    ```sh
-   uv run --with matplotlib "$CLAUDE_PLUGIN_ROOT/skills/github-activity/analyze.py" \
+   uv run --with matplotlib "<skill-directory>/analyze.py" \
      --repo owner/name --months 6 --fg "#eeffff" --outdir /tmp
    ```
-   If `$CLAUDE_PLUGIN_ROOT` is unset, use the skill's own directory path.
+   Resolve `<skill-directory>` as the directory containing this `SKILL.md`.
 5. **Read the JSON** printed on stdout and **write the report** (structure below), embedding each returned chart path as a markdown image on its own line:
    ```
    ![throughput](/tmp/agent-ghactivity-throughput-XXXX.png)

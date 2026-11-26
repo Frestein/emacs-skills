@@ -1,12 +1,10 @@
-👉 [Support my work via GitHub Sponsors](https://github.com/sponsors/xenodium)
-
 # emacs-skills
 
-Claude Code skills for Emacs integration.
+Agent skills for Emacs integration.
 
 These skills enable tighter integration with agents running inside Emacs, for example [agent-shell](https://github.com/xenodium/agent-shell).
 
-This fork keeps only the skills used on Linux; Apple-specific skills from upstream are removed.
+The repository contains the skills used on Linux.
 
 ## Skills
 
@@ -70,21 +68,7 @@ Format file references as markdown links with GitHub-style `#L` line numbers (e.
 - Emacs running a server (`M-x server-start` or `(server-start)` in your init file)
 - `emacsclient` available on `$PATH`
 
-## Install
+## Acknowledgments
 
-```sh
-claude plugin marketplace add Frestein/emacs-skills
-claude plugin install emacs-skills@Frestein-emacs-skills
-```
-
-## Update
-
-```sh
-claude plugin marketplace update Frestein-emacs-skills
-```
-
-## Uninstall
-
-```sh
-claude plugin uninstall emacs-skills
-```
+- [xenodium/emacs-skills](https://github.com/xenodium/emacs-skills) — initial
+  reference and motivation for this repository.
