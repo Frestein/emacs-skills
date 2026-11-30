@@ -1,0 +1,140 @@
+#+title: Tooling
+#+description: Machine-readable commit scopes and generated prek configuration.
+
+* Commit hooks
+
+The block below is the machine-readable list of canonical commit scopes: one
+per skill. It is consumed when tangling =prek.toml=.
+
+#+name: canonical-scopes
+#+begin_src toml :tangle no :eval never
+scopes = [
+  "d2",
+  "describe",
+  "dired",
+  "emacsclient",
+  "file-links",
+  "github-activity",
+  "gnuplot",
+  "highlight",
+  "matplotlib",
+  "mermaid",
+  "open",
+  "plantuml",
+  "select",
+]
+#+end_src
+
+#+name: scope-list
+#+begin_src emacs-lisp :results raw :exports none
+(let ((file (or buffer-file-name
+                (error "Tangle this block from the Org file"))))
+  (with-temp-buffer
+    (insert-file-contents file)
+    (goto-char (point-min))
+    (re-search-forward "^#\\+name: canonical-scopes$")
+    (re-search-forward "^#\\+begin_src")
+    (let ((start (point))
+          scopes)
+      (re-search-forward "^#\\+end_src")
+      (save-restriction
+        (narrow-to-region start (match-beginning 0))
+        (goto-char (point-min))
+        (while (re-search-forward "\"\\([^\"]+\\)\"" nil t)
+          (push (match-string 1) scopes)))
+      (mapconcat #'identity (nreverse scopes) ","))))
+#+end_src
+
+The hook configuration below owns =prek.toml=; do not edit the generated file.
+
+#+begin_src toml :tangle ../prek.toml :noweb yes
+# Generated from docs/tooling.org - do not edit directly.
+
+default_install_hook_types = ["pre-commit", "commit-msg"]
+
+[[repos]]
+repo = "https://github.com/compilerla/conventional-pre-commit"
+rev = "v4.5.0"
+
+[[repos.hooks]]
+id = "conventional-pre-commit"
+stages = ["commit-msg"]
+args = ["--scopes=<<scope-list()>>"]
+
+[[repos]]
+repo = "https://github.com/pre-commit/pre-commit-hooks"
+rev = "v5.0.0"
+
+[[repos.hooks]]
+id = "trailing-whitespace"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "end-of-file-fixer"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "mixed-line-ending"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "check-merge-conflict"
+stages = ["pre-commit"]
+
+[[repos.hooks]]
+id = "check-toml"
+stages = ["pre-commit"]
+
+[[repos]]
+repo = "local"
+
+[[repos.hooks]]
+id = "prettier"
+name = "Prettier Markdown"
+entry = "prettier --check"
+language = "system"
+stages = ["pre-commit"]
+files = "\\.md$"
+
+[[repos.hooks]]
+id = "ruff-check"
+name = "Ruff check"
+entry = "ruff check"
+language = "system"
+stages = ["pre-commit"]
+files = "\\.py$"
+
+[[repos.hooks]]
+id = "ruff-format"
+name = "Ruff format check"
+entry = "ruff format --check"
+language = "system"
+stages = ["pre-commit"]
+files = "\\.py$"
+
+[[repos.hooks]]
+id = "check-commit-message"
+name = "Check commit message width"
+entry = "python3 scripts/check-commit-message.py"
+language = "system"
+stages = ["commit-msg"]
+
+[[repos.hooks]]
+id = "check-elisp-parens"
+name = "Check Emacs Lisp parentheses"
+entry = "python3 scripts/check-elisp-parens.py"
+language = "system"
+stages = ["pre-commit"]
+files = "\\.el$"
+#+end_src
+
+* Regenerating
+
+Tangle this file from the repository root:
+
+#+begin_src sh :eval no
+emacs --batch -Q --eval "(progn (require 'org) (setq org-confirm-babel-evaluate nil) (org-babel-tangle-file \"docs/tooling.org\"))"
+#+end_src
+
+Install hooks with =prek install= and verify with =prek run --all-files=.
+=prek.toml= is =linguist-generated=; keep that attribute.

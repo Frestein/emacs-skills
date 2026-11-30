@@ -1,2 +1,7 @@
-# Count Markdown skills and README in Linguist stats.
+# Count Markdown skills in Linguist stats.
 *.md linguist-detectable=true -linguist-documentation
+
+# Track Org sources, not generated outputs.
+README.org linguist-detectable=true
+docs/tooling.org linguist-detectable=true
+prek.toml linguist-generated=true
