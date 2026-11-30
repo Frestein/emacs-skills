@@ -1,7 +1,6 @@
 ---
 name: select
 description: 'This skill should be used when the user invokes "/select" to open one or more files in Emacs and select a region relevant to the current discussion via emacsclient.'
-tools: Bash
 disable-model-invocation: true
 ---
 

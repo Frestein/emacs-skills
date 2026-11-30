@@ -1,7 +1,6 @@
 ---
 name: github-activity
 description: 'This skill should be used when the user invokes "/github-activity" to analyze a GitHub project''s recent activity (PRs and issues) and produce a succinct, chart-backed health report.'
-tools: Bash
 disable-model-invocation: true
 ---
 
@@ -44,22 +43,23 @@ Order the report **bottom-line-up-front**: lead with the takeaway, then the evid
 
   **Activity — last N months (FROM → TO)**
 
-  | Metric | PRs | Issues |
-  |---|--:|--:|
-  | Opened | … | … |
-  | Closed | … | … |
-  | Net (opened − closed) | … | … |
-  | Open now | … | … |
-  | Median days to close | … | … |
-  | p90 days to close | … | … |
+  | Metric                | PRs | Issues |
+  | --------------------- | --: | -----: |
+  | Opened                |   … |      … |
+  | Closed                |   … |      … |
+  | Net (opened − closed) |   … |      … |
+  | Open now              |   … |      … |
+  | Median days to close  |   … |      … |
+  | p90 days to close     |   … |      … |
 
   Emphasis: **bold at most one or two cells** — the value(s) that justify the headline (typically the concerning one: a large `p90`, a positive/growing `net`, or a high `open now`). Do not bold routinely, do not bold both the good and bad value, and don't use color or emoji (they don't render in terminal tables).
+
 - **Throughput** — the chart, **immediately followed by 1–2 bullets that read it** (don't defer interpretation to a separate block). Draw from:
   - Is intake steady or spiking? Is closing keeping up (net trend)?
   - Are PRs healthier than issues (or vice versa)?
   - Steady drip vs lumpy cleanup bursts (look at `busiest_weeks`).
 - **Backlog** — include only if it adds signal (a clear growth/decline trend); skip if flat. When included, put the chart with a single bullet noting the trend.
-- **Most-wanted open issues** (optional) — the top entries from `top_open_issues` (open issues by 👍 reactions — a demand signal). List up to 3 as `[#N](url) — title (👍 R, C comments)`. Skip if the list is empty (no issue has reactions). This is distinct from `oldest_open`: reactions show *demand*, age shows *staleness*.
+- **Most-wanted open issues** (optional) — the top entries from `top_open_issues` (open issues by 👍 reactions — a demand signal). List up to 3 as `[#N](url) — title (👍 R, C comments)`. Skip if the list is empty (no issue has reactions). This is distinct from `oldest_open`: reactions show _demand_, age shows _staleness_.
 - **Next steps** (optional, ≤3 bullets) — only when the data motivates a concrete action, and each must be **specific**: cite the actual items from `oldest_open_issues` / `oldest_open_prs` / `top_open_issues` as linked references (e.g. "Triage or close [#142](url) — open 156 days"; "[#511](url) has 8 👍 and 9 comments — high demand, still open"). Prefer high-demand items over merely old ones when prioritizing. Point at real signals (a growing `net`, an aging `p90`). Skip this section entirely when the project is healthy; never emit generic filler like "keep triaging issues" or "review PRs promptly". A bad actionable is worse than none.
 
 Prefer concrete numbers over adjectives. Do not dump the raw JSON. Do not restate every weekly value — summarize the shape. Don't repeat the TL;DR verbatim lower down — the bullets under each chart should add detail, not echo.

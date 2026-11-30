@@ -1,7 +1,6 @@
 ---
 name: describe
 description: 'This skill should be used when the user invokes "/describe" to look up Emacs documentation via emacsclient.'
-tools: Bash
 disable-model-invocation: true
 ---
 

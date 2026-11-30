@@ -1,7 +1,6 @@
 ---
 name: plantuml
 description: 'This skill should be used when the user invokes "/plantuml" to create a diagram from the current context using PlantUML and output the resulting image path.'
-tools: Bash
 disable-model-invocation: true
 ---
 

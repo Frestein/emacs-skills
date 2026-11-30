@@ -1,6 +1,6 @@
 ---
 name: file-links
-description: 'When referencing files, format them as markdown links with line numbers using GitHub-style #L syntax.'
+description: "When referencing files, format them as markdown links with line numbers using GitHub-style #L syntax."
 ---
 
 # Format file references as markdown links

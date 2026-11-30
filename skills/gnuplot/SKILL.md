@@ -1,7 +1,6 @@
 ---
 name: gnuplot
 description: 'This skill should be used when the user invokes "/gnuplot" to plot data from the current context using gnuplot and output the resulting image path.'
-tools: Bash
 disable-model-invocation: true
 ---
 

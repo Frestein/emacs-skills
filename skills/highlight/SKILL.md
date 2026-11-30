@@ -1,7 +1,6 @@
 ---
 name: highlight
 description: 'This skill should be used when the user invokes "/highlight" to highlight relevant regions in one or more files in Emacs via emacsclient.'
-tools: Bash
 disable-model-invocation: true
 ---
 

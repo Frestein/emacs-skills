@@ -1,7 +1,6 @@
 ---
 name: mermaid
 description: 'This skill should be used when the user invokes "/mermaid" to create a diagram from the current context using Mermaid and output the resulting image path.'
-tools: Bash
 disable-model-invocation: true
 ---
 

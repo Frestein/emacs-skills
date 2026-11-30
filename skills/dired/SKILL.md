@@ -1,7 +1,6 @@
 ---
 name: dired
 description: 'This skill should be used when the user invokes "/dired" to open files from the latest interaction in an Emacs dired buffer via emacsclient.'
-tools: Bash
 disable-model-invocation: true
 ---
 

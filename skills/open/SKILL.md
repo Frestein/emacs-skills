@@ -1,7 +1,6 @@
 ---
 name: open
 description: 'This skill should be used when the user invokes "/open" to open files from the latest interaction in Emacs buffers via emacsclient.'
-tools: Bash
 disable-model-invocation: true
 ---
 

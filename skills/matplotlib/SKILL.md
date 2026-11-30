@@ -1,7 +1,6 @@
 ---
 name: matplotlib
 description: 'This skill should be used when the user invokes "/matplotlib" to plot data from the current context using matplotlib (via uv) and output the resulting image path.'
-tools: Bash
 disable-model-invocation: true
 ---
 

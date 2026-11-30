@@ -1,7 +1,6 @@
 ---
 name: d2
 description: 'This skill should be used when the user invokes "/d2" to create a diagram from the current context using D2 and output the resulting image path.'
-tools: Bash
 disable-model-invocation: true
 ---
 
