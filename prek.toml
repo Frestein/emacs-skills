@@ -70,6 +70,15 @@ language = "system"
 stages = ["commit-msg"]
 
 [[repos.hooks]]
+id = "check-commit-message-tests"
+name = "Test commit message checker"
+entry = "python3 -m unittest discover -s scripts/tests -p 'test_*.py'"
+language = "system"
+stages = ["pre-commit"]
+pass_filenames = false
+always_run = true
+
+[[repos.hooks]]
 id = "check-elisp-parens"
 name = "Check Emacs Lisp parentheses"
 entry = "python3 scripts/check-elisp-parens.py"
